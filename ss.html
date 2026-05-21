@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumo no regulado de dietas hiperproteicas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background: linear-gradient(to bottom, #dff6ff, #ffffff, #f8f4e8);
+            color:#16324f;
+            overflow-x:hidden;
+        }
+
+        .decoracion{
+            position:fixed;
+            font-size:40px;
+            opacity:0.08;
+            z-index:-1;
+            animation: flotar 6s infinite ease-in-out;
+        }
+
+        .d1{ top:10%; left:5%; }
+        .d2{ top:30%; right:8%; }
+        .d3{ bottom:15%; left:10%; }
+        .d4{ bottom:20%; right:12%; }
+        .d5{ top:60%; left:45%; }
+
+        @keyframes flotar{
+            0%{ transform:translateY(0px); }
+            50%{ transform:translateY(-15px); }
+            100%{ transform:translateY(0px); }
+        }
+
+        #pantallaAcceso{
+            position:fixed;
+            width:100%;
+            height:100vh;
+            background:linear-gradient(135deg,#87CEEB,#98FB98,#F4E1C1);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            z-index:9999;
+        }
+
+        .login-box{
+            background:rgba(255,255,255,0.95);
+            backdrop-filter:blur(10px);
+            padding:45px;
+            width:90%;
+            max-width:430px;
+            border-radius:25px;
+            box-shadow:0px 10px 35px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        .login-box input{
+            width:100%;
+            padding:15px;
+            border-radius:12px;
+            border:2px solid #87CEEB;
+            margin:20px 0;
+        }
+
+        .login-box button{
+            background:#145da0;
+            color:white;
+            border:none;
+            padding:14px 25px;
+            border-radius:12px;
+            cursor:pointer;
+        }
+
+        #contenido{
+            display:none;
+        }
+
+        header{
+            min-height:100vh;
+            background:
+            linear-gradient(rgba(10,30,60,0.7), rgba(10,30,60,0.7)),
+            url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1400&auto=format&fit=crop');
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            padding:40px;
+        }
+
+        .hero h1{
+            font-size:4rem;
+            margin-bottom:20px;
+        }
+
+        .integrantes{
+            background:rgba(255,255,255,0.15);
+            padding:25px;
+            border-radius:20px;
+            margin-top:30px;
+        }
+
+        nav{
+            background:#0b2545;
+            padding:18px;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        nav ul{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:25px;
+            list-style:none;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-weight:500;
+        }
+
+        nav a:hover{
+            color:#98FB98;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+            padding:60px 0;
+        }
+
+        section{
+            background:white;
+            margin-bottom:40px;
+            padding:35px;
+            border-radius:25px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+            border-left:10px solid #87CEEB;
+        }
+
+        section h2{
+            color:#145da0;
+            margin-bottom:20px;
+            font-size:2rem;
+        }
+
+        section p{
+            margin-bottom:18px;
+            line-height:1.9;
+            text-align:justify;
+        }
+
+        .imagen{
+            width:100%;
+            border-radius:20px;
+            margin:25px 0;
+            height:400px;
+            object-fit:cover;
+        }
+
+        .tag{
+            display:inline-block;
+            background:#98FB98;
+            padding:8px 15px;
+            border-radius:30px;
+            margin-bottom:15px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:25px;
+        }
+
+        th{
+            background:#145da0;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            border:1px solid #ccc;
+        }
+
+        footer{
+            background:#0b2545;
+            color:white;
+            text-align:center;
+            padding:30px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="decoracion d1">🧬</div>
+<div class="decoracion d2">💊</div>
+<div class="decoracion d3">🩺</div>
+<div class="decoracion d4">🧪</div>
+<div class="decoracion d5">⚕️</div>
+
+<div id="pantallaAcceso">
+
+<div class="login-box">
+<h1>🔐 Acceso</h1>
+<p>Ingrese el código para visualizar la página web</p>
+<input type="password" id="codigo" placeholder="Código de ingreso">
+<button onclick="verificarCodigo()">Ingresar</button>
+<p id="mensajeError"></p>
+</div>
+
+</div>
+
+<div id="contenido">
+
+<header>
+<div class="hero">
+<h1>Consumo no regulado de dietas hiperproteicas</h1>
+<p>Análisis fisiopatológico y farmacológico de los efectos del exceso proteico sobre el funcionamiento del organismo.</p>
+
+<div class="integrantes">
+<h3>👩‍⚕️ Integrantes</h3>
+<p>Beltran Villarreal Gabriela</p>
+<p>Bolívar Pianeta Valerie Danessa</p>
+<p>Bustillo Pineda Carlos Andrés</p>
+<p>Campo Benavides María José</p>
+<p>Tangarife Rodríguez Germán Andrés</p>
+</div>
+
+</div>
+</header>
+
+<nav>
+<ul>
+<li><a href="#intro">Introducción</a></li>
+<li><a href="#metabolismo">Metabolismo</a></li>
+<li><a href="#renal">Riñón</a></li>
+<li><a href="#tablas">Tablas</a></li>
+<li><a href="#caso">Caso clínico</a></li>
+<li><a href="#esquema">Esquema</a></li>
+<li><a href="#biblio">Bibliografía</a></li>
+</ul>
+</nav>
+
+<div class="container">
+
+<section id="intro">
+<span class="tag">Nutrición y fisiopatología</span>
+<h2>🧬 Introducción</h2>
+<img class="imagen" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1400&auto=format&fit=crop">
+
+<p>
+Las dietas hiperproteicas corresponden a patrones nutricionales caracterizados por una ingesta elevada de proteínas por encima de los requerimientos fisiológicos normales. En los últimos años, estas dietas han adquirido gran popularidad entre jóvenes deportistas y usuarios frecuentes de gimnasio debido a su asociación con pérdida de peso, hipertrofia muscular y mejora del rendimiento físico.
+</p>
+
+<p>
+Sin embargo, el consumo excesivo y desregulado de proteínas puede producir alteraciones fisiológicas importantes sobre diversos sistemas orgánicos. El exceso proteico aumenta el metabolismo nitrogenado, incrementa la producción de amonio y obliga al hígado y al riñón a intensificar sus mecanismos de eliminación metabólica. Como consecuencia, se desarrollan fenómenos de hiperfiltración glomerular, aumento de creatinina sérica, proteinuria y alteraciones en la tasa de filtración glomerular.
+</p>
+
+<p>
+Las proteínas de origen animal generan además una elevada carga ácida debido a la presencia de aminoácidos sulfurados. Cuando estas dietas se acompañan de entrenamientos intensos y deficiente hidratación, se favorece la aparición de acidosis metabólica leve, hipercalciuria, hipocitraturia y mayor riesgo de nefrolitiasis.
+</p>
+
+<p>
+Desde la farmacología básica, estas alteraciones poseen gran relevancia clínica debido a que el compromiso funcional renal y hepático modifica múltiples procesos farmacocinéticos relacionados con absorción, metabolismo, distribución y eliminación de medicamentos.
+</p>
+
+</section>
+
+<section id="metabolismo">
+<h2>🧪 Metabolismo de las proteínas</h2>
+<img class="imagen" src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1400&auto=format&fit=crop">
+
+<p>
+El metabolismo proteico implica digestión, absorción y degradación de aminoácidos. Cuando la ingesta de proteínas supera los requerimientos fisiológicos, los aminoácidos excedentes sufren procesos de desaminación que generan grandes cantidades de amonio.
+</p>
+
+<p>
+El amonio es altamente tóxico para el organismo, por lo que debe transformarse en urea mediante el ciclo de la urea a nivel hepático. Posteriormente, la urea es eliminada por vía renal. Este proceso aumenta considerablemente la carga metabólica hepática y renal.
+</p>
+
+<p>
+La sobreproducción de compuestos nitrogenados favorece alteraciones ácido-base, incremento de la diuresis y sobrecarga funcional renal sostenida.
+</p>
+
+</section>
+
+<section id="renal">
+<h2>🩺 Alteraciones renales</h2>
+<img class="imagen" src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?q=80&w=1400&auto=format&fit=crop">
+
+<p>
+Las dietas hiperproteicas inducen hiperfiltración glomerular como mecanismo compensatorio para eliminar el exceso de productos nitrogenados. Aunque inicialmente esta respuesta parece adaptativa, la persistencia de hiperfiltración sostenida puede favorecer hipertrofia glomerular y daño renal progresivo.
+</p>
+
+<p>
+Estudios recientes han demostrado incremento de creatinina sérica, microalbuminuria y alteraciones en la tasa de filtración glomerular en jóvenes consumidores frecuentes de suplementos proteicos.
+</p>
+
+<p>
+Además, estas dietas aumentan la excreción urinaria de calcio y ácido úrico, favoreciendo formación de cálculos renales, especialmente en individuos con deshidratación secundaria al ejercicio intenso.
+</p>
+
+</section>
+
+<section id="tablas">
+<h2>🧪 Tablas clínicas</h2>
+
+<p>
+Las pruebas bioquímicas séricas representan herramientas fundamentales para evaluar el impacto fisiopatológico de las dietas hiperproteicas sobre la función renal y metabólica. La determinación de creatinina sérica, proteínas plasmáticas y microalbuminuria permite identificar alteraciones tempranas relacionadas con hiperfiltración glomerular, daño tubular y compromiso funcional renal secundario al exceso de carga nitrogenada.
+</p>
+
+<h3>📊 Tabla de interpretación de creatinina sérica</h3>
+
+<table>
+<tr>
+<th>Valor de creatinina</th>
+<th>Interpretación clínica</th>
+<th>Posible efecto fisiopatológico</th>
+<th>Relación con dietas hiperproteicas</th>
+</tr>
+
+<tr>
+<td>0.7 - 1.3 mg/dL</td>
+<td>Función renal normal</td>
+<td>Filtración glomerular conservada</td>
+<td>Estado fisiológico adecuado</td>
+</tr>
+
+<tr>
+<td>1.4 - 1.8 mg/dL</td>
+<td>Disminución leve de función renal</td>
+<td>Hiperfiltración glomerular inicial</td>
+<td>Sobrecarga funcional secundaria al exceso proteico</td>
+</tr>
+
+<tr>
+<td>1.9 - 2.5 mg/dL</td>
+<td>Compromiso renal moderado</td>
+<td>Daño glomerular progresivo</td>
+<td>Incremento sostenido de metabolismo nitrogenado</td>
+</tr>
+
+<tr>
+<td>>2.5 mg/dL</td>
+<td>Insuficiencia renal significativa</td>
+<td>Pérdida importante de filtración renal</td>
+<td>Posible nefropatía asociada a dietas hiperproteicas prolongadas</td>
+</tr>
+</table>
+
+<p>
+La creatinina sérica es uno de los marcadores bioquímicos más utilizados para evaluar función renal. En individuos sometidos a dietas hiperproteicas prolongadas, la elevación de creatinina puede relacionarse con hiperfiltración glomerular sostenida y aumento de la carga metabólica renal. Aunque inicialmente estos cambios pueden ser compensatorios, la persistencia del exceso proteico favorece daño estructural progresivo y disminución de la tasa de filtración glomerular.
+</p>
+
+<h3 style="margin-top:40px;">📊 Tabla de proteínas séricas y alteraciones metabólicas</h3>
+
+<table>
+<tr>
+<th>Proteína sérica</th>
+<th>Valor normal</th>
+<th>Función fisiológica</th>
+<th>Alteración asociada</th>
+<th>Implicación farmacológica</th>
+</tr>
+
+<tr>
+<td>Albúmina</td>
+<td>3.5 - 5 g/dL</td>
+<td>Mantenimiento de presión oncótica y transporte de fármacos</td>
+<td>Alteración en distribución de medicamentos</td>
+<td>Modificación de unión fármaco-proteína</td>
+</tr>
+
+<tr>
+<td>Globulinas</td>
+<td>2 - 3.5 g/dL</td>
+<td>Respuesta inmunológica y transporte</td>
+<td>Alteraciones inflamatorias y metabólicas</td>
+<td>Cambios en respuesta terapéutica</td>
+</tr>
+
+<tr>
+<td>Proteínas totales</td>
+<td>6 - 8.3 g/dL</td>
+<td>Balance metabólico general</td>
+<td>Sobrecarga hepática y renal</td>
+<td>Alteración farmacocinética sistémica</td>
+</tr>
+
+<tr>
+<td>Microalbuminuria</td>
+<td><30 mg/día</td>
+<td>Integridad glomerular</td>
+<td>Daño renal temprano</td>
+<td>Indicador precoz de nefropatía</td>
+</tr>
+</table>
+
+<p>
+Las proteínas séricas permiten evaluar el estado funcional hepático, renal y metabólico del organismo. En pacientes con consumo excesivo de proteínas y suplementos nutricionales, las alteraciones de albúmina y microalbuminuria constituyen marcadores tempranos de compromiso renal subclínico. Además, estos cambios modifican múltiples procesos farmacocinéticos relacionados con distribución y eliminación de medicamentos.
+</p>
+
+</section>
+
+<section id="caso">
+<h2>🩺 Caso clínico</h2>
+<img class="imagen" src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1400&auto=format&fit=crop">
+
+<h3>📌 Presentación del caso</h3>
+
+<p>
+Paciente masculino de 23 años, estudiante universitario y usuario frecuente de gimnasio desde hace aproximadamente tres años, consulta por presentar fatiga progresiva, disminución del rendimiento físico, cefalea ocasional, dolor lumbar bilateral y episodios frecuentes de deshidratación posterior al entrenamiento. Durante la anamnesis refiere consumo diario de suplementos de proteína de suero (whey protein) en cantidades superiores a tres porciones al día, asociado a dieta hiperproteica rica en carnes rojas, huevo y suplementos nutricionales comerciales.
+</p>
+
+<p>
+El paciente además reporta restricción importante de carbohidratos y aumento de actividad física de alta intensidad durante los últimos seis meses. Niega antecedentes patológicos importantes; sin embargo, refiere antecedentes familiares de hipertensión arterial y enfermedad renal crónica.
+</p>
+
+<h3>📈 Evolución clínica</h3>
+
+<p>
+Durante los primeros meses de consumo hiperproteico, el paciente experimentó pérdida de peso rápida y aumento de masa muscular. Posteriormente inició síntomas inespecíficos como sed excesiva, debilidad muscular y disminución progresiva del rendimiento deportivo.
+</p>
+
+<p>
+Con el paso del tiempo aparecieron episodios de dolor lumbar, cefalea recurrente y fatiga persistente posterior al ejercicio. La sintomatología aumentó progresivamente debido al incremento de la carga metabólica renal y a la hiperfiltración glomerular sostenida inducida por el exceso de compuestos nitrogenados.
+</p>
+
+<img class="imagen" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1400&auto=format&fit=crop">
+
+<h3>🧪 Diagnóstico</h3>
+
+<p>
+Los exámenes paraclínicos reportaron elevación de creatinina sérica, microalbuminuria y disminución de la tasa de filtración glomerular. Asimismo, se evidenció acidosis metabólica leve secundaria al aumento del metabolismo nitrogenado y eliminación excesiva de compuestos ácidos.
+</p>
+
+<table>
+<tr>
+<th>Examen</th>
+<th>Resultado</th>
+<th>Valores normales</th>
+</tr>
+
+<tr>
+<td>Creatinina sérica</td>
+<td>1.6 mg/dL</td>
+<td>0.7 - 1.3 mg/dL</td>
+</tr>
+
+<tr>
+<td>Tasa de filtración glomerular</td>
+<td>78 mL/min</td>
+<td>>90 mL/min</td>
+</tr>
+
+<tr>
+<td>Microalbuminuria</td>
+<td>Elevada</td>
+<td><30 mg/día</td>
+</tr>
+
+<tr>
+<td>pH sanguíneo</td>
+<td>7.31</td>
+<td>7.35 - 7.45</td>
+</tr>
+</table>
+
+<p>
+Desde el punto de vista fisiopatológico, el paciente presentaba hiperfiltración glomerular secundaria al exceso proteico, aumento de presión intraglomerular y sobrecarga renal sostenida. Adicionalmente, la restricción de carbohidratos favoreció mecanismos catabólicos y alteraciones hidroelectrolíticas.
+</p>
+
+<h3>✅ Conclusión del caso</h3>
+
+<p>
+El caso clínico evidencia cómo el consumo excesivo y prolongado de dietas hiperproteicas puede desencadenar alteraciones renales y metabólicas importantes incluso en individuos jóvenes aparentemente sanos. La utilización indiscriminada de suplementos proteicos, especialmente cuando se acompaña de entrenamiento intenso y restricción de otros nutrientes, incrementa significativamente el riesgo de hiperfiltración glomerular, proteinuria y daño renal progresivo.
+</p>
+
+<p>
+Desde el enfoque farmacológico y fisiopatológico, resulta fundamental promover educación nutricional adecuada y vigilancia clínica periódica en pacientes consumidores de dietas hiperproteicas, con el objetivo de prevenir complicaciones renales, cardiovasculares y metabólicas a largo plazo.
+</p>
+
+</section>
+
+<section id="esquema">
+<h2>⚕️ Esquema fisiopatológico</h2>
+
+<p>
+El siguiente esquema resume de manera secuencial los principales mecanismos fisiopatológicos implicados en el consumo no regulado de dietas hiperproteicas y su impacto sobre el funcionamiento renal, metabólico y cardiovascular del organismo.
+</p>
+
+<div style="display:flex; flex-direction:column; align-items:center; gap:20px; margin-top:40px;">
+
+<div style="background:linear-gradient(135deg,#87CEEB,#bdefff); padding:20px 40px; border-radius:20px; width:80%; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.1); font-size:1.1rem; font-weight:600;">
+🍗 Consumo excesivo de proteínas y suplementos hiperproteicos
+</div>
+
+<div style="font-size:2rem; color:#145da0;">⬇</div>
+
+<div style="background:linear-gradient(135deg,#98FB98,#d8ffd8); padding:20px 40px; border-radius:20px; width:80%; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+🧪 Incremento del metabolismo nitrogenado y producción excesiva de amonio
+</div>
+
+<div style="font-size:2rem; color:#145da0;">⬇</div>
+
+<div style="background:linear-gradient(135deg,#F4E1C1,#fff1dd); padding:20px 40px; border-radius:20px; width:80%; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+🩺 Aumento de síntesis de urea y sobrecarga funcional hepática y renal
+</div>
+
+<div style="font-size:2rem; color:#145da0;">⬇</div>
+
+<div style="background:linear-gradient(135deg,#87CEEB,#c9f5ff); padding:20px 40px; border-radius:20px; width:80%; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+💧 Hiperfiltración glomerular, aumento de creatinina sérica y microalbuminuria
+</div>
+
+<div style="font-size:2rem; color:#145da0;">⬇</div>
+
+<div style="background:linear-gradient(135deg,#98FB98,#e8ffe8); padding:20px 40px; border-radius:20px; width:80%; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+⚠️ Alteraciones ácido-base, acidosis metabólica y desequilibrio hidroelectrolítico
+</div>
+
+<div style="font-size:2rem; color:#145da0;">⬇</div>
+
+<div style="background:linear-gradient(135deg,#ffb6b6,#ffe1e1); padding:20px 40px; border-radius:20px; width:80%; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+❤️ Riesgo de daño renal progresivo, hipertensión arterial y alteraciones cardiovasculares
+</div>
+
+</div>
+
+<p style="margin-top:40px;">
+Este proceso fisiopatológico demuestra cómo el consumo prolongado y no supervisado de dietas hiperproteicas puede alterar múltiples mecanismos homeostáticos del organismo. Aunque inicialmente el cuerpo desarrolla respuestas compensatorias para eliminar el exceso de compuestos nitrogenados, la persistencia de estas adaptaciones favorece daño renal progresivo, alteraciones metabólicas y compromiso cardiovascular.
+</p>
+
+</section>
+
+<section id="biblio">
+<h2>📚 Bibliografía</h2>
+<ul>
+<li>Isaza, C. y colaboradores. Fundamentos de Farmacología en Terapéutica. 7ª edición. Editorial Postergraph S.A., 2019.</li>
+<li>Lorenzo, P. y colaboradores. Velázquez: Farmacología Básica y Clínica. 19ª edición. Editorial Médica Panamericana, 2018.</li>
+<li>Golan, D.; Armstrong, E.; Armstrong, A. Principios de Farmacología: Bases fisiopatológicas del tratamiento farmacológico. 4ª edición, 2017.</li>
+<li>Brunton, L. y colaboradores. Las bases farmacológicas de la terapéutica de Goodman & Gilman. McGraw-Hill, 2017.</li>
+<li>Katzung, B. Farmacología Básica y Clínica. 13ª edición. McGraw-Hill, México, 2016.</li>
+</ul>
+</section>
+
+</div>
+
+<footer>
+<p>🧬 Blog académico de Farmacología Básica</p>
+<p>Universidad Metropolitana | Medicina | 2026</p>
+</footer>
+
+</div>
+
+<script>
+function verificarCodigo(){
+const codigo = document.getElementById('codigo').value;
+if(codigo === 'FÁRMACOIVD2026'){
+document.getElementById('pantallaAcceso').style.display = 'none';
+document.getElementById('contenido').style.display = 'block';
+}else{
+document.getElementById('mensajeError').innerHTML = 'Código incorrecto';
+}
+}
+</script>
+
+</body>
+</html>
